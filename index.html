@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rổ Phim - Phim hay cả rổ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      .movie-card {
+        transition: all 0.3s ease;
+      }
+
+      .movie-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .banner-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .video-player {
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .quality-btn.active {
+        background: #3b82f6;
+        color: white;
+      }
+
+      .subtitle-btn.active {
+        background: #10b981;
+        color: white;
+      }
+
+      .favorite-btn.active {
+        color: #ef4444;
+      }
+
+      .rating-stars {
+        color: #fbbf24;
+      }
+
+      .genre-tag {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      .country-flag {
+        width: 20px;
+        height: 15px;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white">
+    <!-- Header Navigation -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center space-x-8">
+            <h1 class="text-2xl font-bold text-blue-400">🎬 Rổ Phim</h1>
+            <nav class="hidden md:flex space-x-6">
+              <a
+                href="#"
+                onclick="showSection('home')"
+                class="nav-link text-gray-300 hover:text-white transition-colors"
+                >Trang Chủ</a
+              >
+              <a
+                href="#"
+                onclick="showSection('movies')"
+                class="nav-link text-gray-300 hover:text-white transition-colors"
+                >Phim Lẻ</a
+              >
+              <a
+                href="#"
+                onclick="showSection('series')"
+                class="nav-link text-gray-300 hover:text-white transition-colors"
+                >Phim Bộ</a
+              >
+              <a
+                href="#"
+                onclick="showSection('cinema')"
+                class="nav-link text-gray-300 hover:text-white transition-colors"
+                >Phim Chiếu Rạp</a
+              >
+              <a
+                href="#"
+                onclick="showSection('favorites')"
+                class="nav-link text-gray-300 hover:text-white transition-colors"
+                >Yêu Thích</a
+              >
+            </nav>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="relative">
+              <input
+                type="text"
+                placeholder="Tìm kiếm phim..."
+                class="bg-gray-700 text-white px-4 py-2 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <button
+                class="absolute right-2 top-2 text-gray-400 hover:text-white"
+              >
+                🔍
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+      <!-- Hero Banner -->
+      <div class="banner-gradient py-20">
+        <div class="container mx-auto px-4 text-center">
+          <h2 class="text-5xl font-bold mb-4">Rổ Phim – Phim hay cả rổ</h2>
+          <p class="text-xl mb-8 opacity-90">
+            Xem phim miễn phí, chất lượng cao từ SD đến 4K
+          </p>
+          <div class="flex justify-center space-x-4">
+            <span class="bg-white/20 px-4 py-2 rounded-full"
+              >✨ Không cần đăng ký</span
+            >
+            <span class="bg-white/20 px-4 py-2 rounded-full"
+              >🎯 Vietsub & Thuyết minh</span
+            >
+            <span class="bg-white/20 px-4 py-2 rounded-full"
+              >⚡ Tốc độ cao</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Genre Categories -->
+      <div class="container mx-auto px-4 py-12">
+        <h3 class="text-2xl font-bold mb-8">Thể Loại Phổ Biến</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          <div
+            class="genre-card bg-gradient-to-r from-red-500 to-pink-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('action')"
+          >
+            <div class="text-3xl mb-2">💥</div>
+            <div class="font-semibold">Hành Động</div>
+          </div>
+          <div
+            class="genre-card bg-gradient-to-r from-pink-500 to-rose-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('romance')"
+          >
+            <div class="text-3xl mb-2">💕</div>
+            <div class="font-semibold">Tình Cảm</div>
+          </div>
+          <div
+            class="genre-card bg-gradient-to-r from-yellow-500 to-orange-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('historical')"
+          >
+            <div class="text-3xl mb-2">🏛️</div>
+            <div class="font-semibold">Cổ Trang</div>
+          </div>
+          <div
+            class="genre-card bg-gradient-to-r from-green-500 to-teal-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('animation')"
+          >
+            <div class="text-3xl mb-2">🎨</div>
+            <div class="font-semibold">Hoạt Hình</div>
+          </div>
+          <div
+            class="genre-card bg-gradient-to-r from-blue-500 to-cyan-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('thriller')"
+          >
+            <div class="text-3xl mb-2">🔍</div>
+            <div class="font-semibold">Kinh Dị</div>
+          </div>
+          <div
+            class="genre-card bg-gradient-to-r from-purple-500 to-indigo-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterByGenre('comedy')"
+          >
+            <div class="text-3xl mb-2">😂</div>
+            <div class="font-semibold">Hài Hước</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Movies -->
+      <div class="container mx-auto px-4 py-12">
+        <h3 class="text-2xl font-bold mb-8">Phim Mới Cập Nhật</h3>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+          id="featured-movies"
+        >
+          <!-- Movies will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="movies" class="section hidden">
+      <div class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold">Phim Lẻ</h2>
+          <div class="flex space-x-4">
+            <select
+              class="bg-gray-700 text-white px-4 py-2 rounded-lg"
+              onchange="filterMovies()"
+            >
+              <option value="">Tất cả thể loại</option>
+              <option value="action">Hành động</option>
+              <option value="romance">Tình cảm</option>
+              <option value="comedy">Hài hước</option>
+              <option value="thriller">Kinh dị</option>
+            </select>
+            <select
+              class="bg-gray-700 text-white px-4 py-2 rounded-lg"
+              onchange="filterByCountry()"
+            >
+              <option value="">Tất cả quốc gia</option>
+              <option value="us">🇺🇸 Mỹ</option>
+              <option value="kr">🇰🇷 Hàn Quốc</option>
+              <option value="cn">🇨🇳 Trung Quốc</option>
+              <option value="vn">🇻🇳 Việt Nam</option>
+            </select>
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+          id="movies-grid"
+        >
+          <!-- Movies will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Series Section -->
+    <section id="series" class="section hidden">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8">Phim Bộ</h2>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+          id="series-grid"
+        >
+          <!-- Series will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinema Section -->
+    <section id="cinema" class="section hidden">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8">Phim Chiếu Rạp</h2>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+          id="cinema-grid"
+        >
+          <!-- Cinema movies will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favorites" class="section hidden">
+      <div class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-bold mb-8">Phim Yêu Thích</h2>
+        <div
+          class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6"
+          id="favorites-grid"
+        >
+          <div class="text-center text-gray-400 col-span-full py-12">
+            <div class="text-6xl mb-4">💔</div>
+            <p class="text-xl">Chưa có phim yêu thích nào</p>
+            <p class="text-sm mt-2">
+              Nhấn vào ❤️ trên phim để thêm vào danh sách yêu thích
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movie Detail Modal -->
+    <div id="movie-modal" class="fixed inset-0 bg-black/80 z-50 hidden">
+      <div class="container mx-auto px-4 py-8 h-full overflow-y-auto">
+        <div class="bg-gray-800 rounded-lg max-w-6xl mx-auto">
+          <div
+            class="flex justify-between items-center p-6 border-b border-gray-700"
+          >
+            <h3 id="modal-title" class="text-2xl font-bold"></h3>
+            <button
+              onclick="closeModal()"
+              class="text-gray-400 hover:text-white text-2xl"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="p-6">
+            <div class="grid md:grid-cols-3 gap-8">
+              <!-- Movie Poster -->
+              <div>
+                <img
+                  id="modal-poster"
+                  src=""
+                  alt=""
+                  class="w-full rounded-lg"
+                />
+                <div class="mt-4 space-y-2">
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">Đánh giá:</span>
+                    <div class="rating-stars" id="modal-rating">★★★★☆</div>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">Quốc gia:</span>
+                    <span id="modal-country" class="text-sm"></span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-400">Năm:</span>
+                    <span id="modal-year" class="text-sm"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Movie Info -->
+              <div class="md:col-span-2">
+                <div class="mb-6">
+                  <h4 class="text-lg font-semibold mb-2">Mô tả</h4>
+                  <p
+                    id="modal-description"
+                    class="text-gray-300 leading-relaxed"
+                  ></p>
+                </div>
+
+                <div class="mb-6">
+                  <h4 class="text-lg font-semibold mb-2">Thể loại</h4>
+                  <div id="modal-genres" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Video Player Controls -->
+                <div class="mb-6">
+                  <h4 class="text-lg font-semibold mb-4">Xem Phim</h4>
+
+                  <!-- Quality & Subtitle Options -->
+                  <div class="flex flex-wrap gap-4 mb-4">
+                    <div>
+                      <span class="text-sm text-gray-400 block mb-2"
+                        >Chất lượng:</span
+                      >
+                      <div class="flex space-x-2">
+                        <button
+                          class="quality-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600"
+                          onclick="setQuality('SD')"
+                        >
+                          SD
+                        </button>
+                        <button
+                          class="quality-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600 active"
+                          onclick="setQuality('HD')"
+                        >
+                          HD
+                        </button>
+                        <button
+                          class="quality-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600"
+                          onclick="setQuality('4K')"
+                        >
+                          4K
+                        </button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <span class="text-sm text-gray-400 block mb-2"
+                        >Phụ đề/Lồng tiếng:</span
+                      >
+                      <div class="flex space-x-2">
+                        <button
+                          class="subtitle-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600 active"
+                          onclick="setSubtitle('vietsub')"
+                        >
+                          Vietsub
+                        </button>
+                        <button
+                          class="subtitle-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600"
+                          onclick="setSubtitle('thuyetminh')"
+                        >
+                          Thuyết minh
+                        </button>
+                        <button
+                          class="subtitle-btn px-3 py-1 bg-gray-700 rounded text-sm hover:bg-gray-600"
+                          onclick="setSubtitle('songngữ')"
+                        >
+                          Song ngữ
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Video Player -->
+                  <div
+                    class="video-player aspect-video bg-black flex items-center justify-center"
+                  >
+                    <div class="text-center">
+                      <div class="text-6xl mb-4">▶️</div>
+                      <p class="text-xl mb-2">Demo Video Player</p>
+                      <p class="text-sm text-gray-400">
+                        Chất lượng: <span id="current-quality">HD</span> | Phụ
+                        đề: <span id="current-subtitle">Vietsub</span>
+                      </p>
+                      <button
+                        class="mt-4 bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg"
+                        onclick="playVideo()"
+                      >
+                        Phát Video
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex space-x-4">
+                  <button
+                    class="favorite-btn flex items-center space-x-2 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg"
+                    onclick="toggleFavorite()"
+                  >
+                    <span id="favorite-icon">🤍</span>
+                    <span id="favorite-text">Thêm yêu thích</span>
+                  </button>
+                  <button
+                    class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg"
+                    onclick="shareMovie()"
+                  >
+                    📤 Chia sẻ
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Sample movie data
+      const moviesData = {
+        featured: [
+          {
+            id: 1,
+            title: "Avengers: Endgame",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23dc2626'/%3E%3Ctext x='100' y='150' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EAvengers%3C/text%3E%3Ctext x='100' y='170' text-anchor='middle' fill='white' font-size='14'%3EEndgame%3C/text%3E%3C/svg%3E",
+            genre: "action",
+            country: "us",
+            year: 2019,
+            rating: 5,
+            type: "movie",
+            description:
+              "Sau sự kiện của Infinity War, các siêu anh hùng còn lại tập hợp để đảo ngược hành động của Thanos và khôi phục lại trật tự vũ trụ.",
+          },
+          {
+            id: 2,
+            title: "Parasite",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23059669'/%3E%3Ctext x='100' y='150' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3EParasite%3C/text%3E%3C/svg%3E",
+            genre: "thriller",
+            country: "kr",
+            year: 2019,
+            rating: 5,
+            type: "movie",
+            description:
+              "Câu chuyện về gia đình nghèo Ki-taek và kế hoạch xâm nhập vào gia đình giàu có Park thông qua những lời dối trá tinh vi.",
+          },
+          {
+            id: 3,
+            title: "Your Name",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23ec4899'/%3E%3Ctext x='100' y='140' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EYour%3C/text%3E%3Ctext x='100' y='160' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EName%3C/text%3E%3C/svg%3E",
+            genre: "animation",
+            country: "jp",
+            year: 2016,
+            rating: 4,
+            type: "movie",
+            description:
+              "Câu chuyện tình yêu kỳ diệu giữa Taki và Mitsuha, hai người có thể hoán đổi cơ thể trong giấc mơ.",
+          },
+          {
+            id: 4,
+            title: "Squid Game",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23dc2626'/%3E%3Ctext x='100' y='140' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3ESquid%3C/text%3E%3Ctext x='100' y='160' text-anchor='middle' fill='white' font-size='16' font-weight='bold'%3EGame%3C/text%3E%3C/svg%3E",
+            genre: "thriller",
+            country: "kr",
+            year: 2021,
+            rating: 5,
+            type: "series",
+            description:
+              "456 người chơi tham gia vào một trò chơi sinh tồn bí ẩn với giải thưởng 45.6 tỷ won.",
+          },
+          {
+            id: 5,
+            title: "Spider-Man: No Way Home",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%232563eb'/%3E%3Ctext x='100' y='140' text-anchor='middle' fill='white' font-size='14' font-weight='bold'%3ESpider-Man%3C/text%3E%3Ctext x='100' y='160' text-anchor='middle' fill='white' font-size='12'%3ENo Way Home%3C/text%3E%3C/svg%3E",
+            genre: "action",
+            country: "us",
+            year: 2021,
+            rating: 5,
+            type: "cinema",
+            description:
+              "Peter Parker phải đối mặt với những kẻ thù từ các vũ trụ khác nhau khi danh tính Spider-Man bị tiết lộ.",
+          },
+          {
+            id: 6,
+            title: "Cô Ba Sài Gòn",
+            poster:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='300' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23f59e0b'/%3E%3Ctext x='100' y='140' text-anchor='middle' fill='white' font-size='14' font-weight='bold'%3ECô Ba%3C/text%3E%3Ctext x='100' y='160' text-anchor='middle' fill='white' font-size='14' font-weight='bold'%3ESài Gòn%3C/text%3E%3C/svg%3E",
+            genre: "historical",
+            country: "vn",
+            year: 2017,
+            rating: 4,
+            type: "movie",
+            description:
+              "Câu chuyện tình yêu của cô Ba - một cô gái bán vải xinh đẹp ở Sài Gòn những năm 1960.",
+          },
+        ],
+      };
+
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      let currentMovie = null;
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", function () {
+        showSection("home");
+        renderMovies();
+      });
+
+      // Navigation functions
+      function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll(".section").forEach((section) => {
+          section.classList.add("hidden");
+        });
+
+        // Show selected section
+        document.getElementById(sectionId).classList.remove("hidden");
+
+        // Update nav links
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("text-blue-400");
+          link.classList.add("text-gray-300");
+        });
+
+        // Render content based on section
+        if (sectionId === "favorites") {
+          renderFavorites();
+        }
+      }
+
+      // Render movies
+      function renderMovies() {
+        const featuredContainer = document.getElementById("featured-movies");
+        const moviesContainer = document.getElementById("movies-grid");
+        const seriesContainer = document.getElementById("series-grid");
+        const cinemaContainer = document.getElementById("cinema-grid");
+
+        // Render featured movies
+        featuredContainer.innerHTML = moviesData.featured
+          .map((movie) => createMovieCard(movie))
+          .join("");
+
+        // Render by type
+        const movies = moviesData.featured.filter((m) => m.type === "movie");
+        const series = moviesData.featured.filter((m) => m.type === "series");
+        const cinema = moviesData.featured.filter((m) => m.type === "cinema");
+
+        moviesContainer.innerHTML = movies
+          .map((movie) => createMovieCard(movie))
+          .join("");
+        seriesContainer.innerHTML = series
+          .map((movie) => createMovieCard(movie))
+          .join("");
+        cinemaContainer.innerHTML = cinema
+          .map((movie) => createMovieCard(movie))
+          .join("");
+      }
+
+      // Create movie card HTML
+      function createMovieCard(movie) {
+        const isFavorite = favorites.includes(movie.id);
+        const countryFlags = {
+          us: "🇺🇸",
+          kr: "🇰🇷",
+          cn: "🇨🇳",
+          vn: "🇻🇳",
+          jp: "🇯🇵",
+        };
+
+        return `
+                <div class="movie-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer" onclick="openMovieDetail(${
+                  movie.id
+                })">
+                    <div class="relative">
+                        <img src="${movie.poster}" alt="${
+          movie.title
+        }" class="w-full h-64 object-cover">
+                        <div class="absolute top-2 right-2">
+                            <button class="favorite-btn ${
+                              isFavorite ? "active" : ""
+                            } bg-black/50 hover:bg-black/70 p-2 rounded-full" onclick="event.stopPropagation(); toggleMovieFavorite(${
+          movie.id
+        })">
+                                ${isFavorite ? "❤️" : "🤍"}
+                            </button>
+                        </div>
+                        <div class="absolute bottom-2 left-2">
+                            <span class="bg-black/70 px-2 py-1 rounded text-xs">${
+                              countryFlags[movie.country] || "🌍"
+                            }</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-semibold mb-2 truncate">${
+                          movie.title
+                        }</h4>
+                        <div class="flex items-center justify-between text-sm text-gray-400">
+                            <span>${movie.year}</span>
+                            <div class="rating-stars">
+                                ${"★".repeat(movie.rating)}${"☆".repeat(
+          5 - movie.rating
+        )}
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <span class="genre-tag px-2 py-1 rounded-full text-xs">${getGenreName(
+                              movie.genre
+                            )}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+      }
+
+      // Get genre name in Vietnamese
+      function getGenreName(genre) {
+        const genreNames = {
+          action: "Hành động",
+          romance: "Tình cảm",
+          comedy: "Hài hước",
+          thriller: "Kinh dị",
+          animation: "Hoạt hình",
+          historical: "Cổ trang",
+        };
+        return genreNames[genre] || genre;
+      }
+
+      // Open movie detail modal
+      function openMovieDetail(movieId) {
+        currentMovie = moviesData.featured.find((m) => m.id === movieId);
+        if (!currentMovie) return;
+
+        const modal = document.getElementById("movie-modal");
+        const isFavorite = favorites.includes(movieId);
+
+        document.getElementById("modal-title").textContent = currentMovie.title;
+        document.getElementById("modal-poster").src = currentMovie.poster;
+        document.getElementById("modal-rating").innerHTML =
+          "★".repeat(currentMovie.rating) + "☆".repeat(5 - currentMovie.rating);
+        document.getElementById("modal-country").textContent = getCountryName(
+          currentMovie.country
+        );
+        document.getElementById("modal-year").textContent = currentMovie.year;
+        document.getElementById("modal-description").textContent =
+          currentMovie.description;
+
+        // Update favorite button
+        document.getElementById("favorite-icon").textContent = isFavorite
+          ? "❤️"
+          : "🤍";
+        document.getElementById("favorite-text").textContent = isFavorite
+          ? "Bỏ yêu thích"
+          : "Thêm yêu thích";
+
+        // Update genres
+        document.getElementById(
+          "modal-genres"
+        ).innerHTML = `<span class="genre-tag px-3 py-1 rounded-full text-sm">${getGenreName(
+          currentMovie.genre
+        )}</span>`;
+
+        modal.classList.remove("hidden");
+      }
+
+      // Close modal
+      function closeModal() {
+        document.getElementById("movie-modal").classList.add("hidden");
+        currentMovie = null;
+      }
+
+      // Get country name
+      function getCountryName(country) {
+        const countryNames = {
+          us: "🇺🇸 Mỹ",
+          kr: "🇰🇷 Hàn Quốc",
+          cn: "🇨🇳 Trung Quốc",
+          vn: "🇻🇳 Việt Nam",
+          jp: "🇯🇵 Nhật Bản",
+        };
+        return countryNames[country] || country;
+      }
+
+      // Video player controls
+      function setQuality(quality) {
+        document
+          .querySelectorAll(".quality-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+        document.getElementById("current-quality").textContent = quality;
+      }
+
+      function setSubtitle(subtitle) {
+        document
+          .querySelectorAll(".subtitle-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        event.target.classList.add("active");
+        const subtitleNames = {
+          vietsub: "Vietsub",
+          thuyetminh: "Thuyết minh",
+          songngữ: "Song ngữ",
+        };
+        document.getElementById("current-subtitle").textContent =
+          subtitleNames[subtitle];
+      }
+
+      function playVideo() {
+        alert(
+          "🎬 Demo: Video đang phát với chất lượng " +
+            document.getElementById("current-quality").textContent +
+            " và phụ đề " +
+            document.getElementById("current-subtitle").textContent
+        );
+      }
+
+      // Favorite functions
+      function toggleFavorite() {
+        if (!currentMovie) return;
+        toggleMovieFavorite(currentMovie.id);
+
+        // Update modal UI
+        const isFavorite = favorites.includes(currentMovie.id);
+        document.getElementById("favorite-icon").textContent = isFavorite
+          ? "❤️"
+          : "🤍";
+        document.getElementById("favorite-text").textContent = isFavorite
+          ? "Bỏ yêu thích"
+          : "Thêm yêu thích";
+      }
+
+      function toggleMovieFavorite(movieId) {
+        const index = favorites.indexOf(movieId);
+        if (index > -1) {
+          favorites.splice(index, 1);
+        } else {
+          favorites.push(movieId);
+        }
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        renderMovies(); // Re-render to update heart icons
+      }
+
+      function renderFavorites() {
+        const container = document.getElementById("favorites-grid");
+        const favoriteMovies = moviesData.featured.filter((m) =>
+          favorites.includes(m.id)
+        );
+
+        if (favoriteMovies.length === 0) {
+          container.innerHTML = `
+                    <div class="text-center text-gray-400 col-span-full py-12">
+                        <div class="text-6xl mb-4">💔</div>
+                        <p class="text-xl">Chưa có phim yêu thích nào</p>
+                        <p class="text-sm mt-2">Nhấn vào ❤️ trên phim để thêm vào danh sách yêu thích</p>
+                    </div>
+                `;
+        } else {
+          container.innerHTML = favoriteMovies
+            .map((movie) => createMovieCard(movie))
+            .join("");
+        }
+      }
+
+      // Filter functions
+      function filterByGenre(genre) {
+        showSection("movies");
+        // In a real app, this would filter the movies
+        alert(`🎭 Lọc phim theo thể loại: ${getGenreName(genre)}`);
+      }
+
+      function shareMovie() {
+        if (!currentMovie) return;
+        alert(
+          `📤 Chia sẻ phim: ${currentMovie.title}\n\nLink đã được sao chép vào clipboard!`
+        );
+      }
+
+      // Close modal when clicking outside
+      document
+        .getElementById("movie-modal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9659bdf2707704c0',t:'MTc1MzU5NDE5Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

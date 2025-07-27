@@ -1,0 +1,41 @@
+<template>
+  <div class="movie-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+    <div class="relative">
+      <img :src="poster" :alt="title" class="w-full h-64 object-cover" />
+      <div class="absolute top-2 right-2">
+        <button
+          class="favorite-btn bg-black/50 hover:bg-black/70 p-2 rounded-full"
+        >
+          🤍
+        </button>
+      </div>
+      <div class="absolute bottom-2 left-2">
+        <span class="bg-black/70 px-2 py-1 rounded text-xs">{{ country }}</span>
+      </div>
+    </div>
+    <div class="p-4">
+      <h4 class="font-semibold mb-2 truncate">{{ title }}</h4>
+      <div class="flex items-center justify-between text-sm text-gray-400">
+        <span>{{ year }}</span>
+        <div class="rating-stars">
+          {{ "★".repeat(rating) + "☆".repeat(5 - rating) }}
+        </div>
+      </div>
+      <div class="mt-2">
+        <span class="genre-tag px-2 py-1 rounded-full text-xs">{{
+          genre
+        }}</span>
+      </div>
+    </div>
+  </div>
+</template>
+<script setup>
+defineProps({
+  poster: String,
+  title: String,
+  year: [String, Number],
+  rating: Number,
+  genre: String,
+  country: String,
+});
+</script>
