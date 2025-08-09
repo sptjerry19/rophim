@@ -1,6 +1,5 @@
 <template>
-  <!-- Dán phần header navigation từ index.html vào đây -->
-  <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+  <header class="bg-gray-800 dark:bg-gray-900 shadow-lg sticky top-0 z-50">
     <div class="container mx-auto px-4">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center space-x-8">
@@ -38,7 +37,7 @@
             <input
               type="text"
               placeholder="Tìm kiếm phim..."
-              class="bg-gray-700 text-white px-4 py-2 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              class="bg-gray-700 dark:bg-gray-800 text-white px-4 py-2 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <button
               class="absolute right-2 top-2 text-gray-400 hover:text-white"
@@ -46,11 +45,12 @@
               🔍
             </button>
           </div>
+          <DarkModeToggle />
         </div>
       </div>
     </div>
   </header>
 </template>
 <script setup>
-// Không cần logic JS cho header ở bước đầu
+import DarkModeToggle from "./DarkModeToggle.vue";
 </script>

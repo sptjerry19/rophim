@@ -1,10 +1,11 @@
 <template>
   <div class="container mx-auto px-4 py-8">
-    <h2 class="text-3xl font-bold mb-8">Phim Yêu Thích</h2>
+    <h2 class="text-3xl font-bold mb-8 text-white">Phim Yêu Thích</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
       <MovieCard
         v-for="i in 0"
         :key="i"
+        :id="i"
         poster="https://placehold.co/200x300"
         title="Demo Favorite"
         :year="2024"

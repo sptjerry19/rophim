@@ -1,10 +1,10 @@
 <template>
   <div class="container mx-auto px-4 py-12">
-    <h3 class="text-2xl font-bold mb-8">Phim Mới Cập Nhật</h3>
+    <h3 class="text-2xl font-bold mb-8 text-white">Phim Mới Cập Nhật</h3>
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
       <!-- MovieCard sẽ được lặp ở đây sau -->
       <div
-        class="movie-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer"
+        class="movie-card bg-gray-800 dark:bg-gray-700 rounded-lg overflow-hidden cursor-pointer"
       >
         <div class="relative">
           <img
@@ -24,7 +24,7 @@
           </div>
         </div>
         <div class="p-4">
-          <h4 class="font-semibold mb-2 truncate">Demo Movie</h4>
+          <h4 class="font-semibold mb-2 truncate text-white">Demo Movie</h4>
           <div class="flex items-center justify-between text-sm text-gray-400">
             <span>2024</span>
             <div class="rating-stars">★★★★★</div>

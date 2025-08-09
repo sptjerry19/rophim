@@ -1,5 +1,7 @@
 <template>
-  <div class="movie-card bg-gray-800 rounded-lg overflow-hidden cursor-pointer">
+  <div
+    class="movie-card bg-gray-800 dark:bg-gray-700 rounded-lg overflow-hidden cursor-pointer"
+  >
     <div class="relative">
       <img :src="poster" :alt="title" class="w-full h-64 object-cover" />
       <div class="absolute top-2 right-2">
@@ -13,8 +15,8 @@
         <span class="bg-black/70 px-2 py-1 rounded text-xs">{{ country }}</span>
       </div>
     </div>
-    <div class="p-4">
-      <h4 class="font-semibold mb-2 truncate">{{ title }}</h4>
+    <NuxtLink :to="`/movie/${id}`" class="p-4">
+      <h4 class="font-semibold mb-2 truncate text-white">{{ title }}</h4>
       <div class="flex items-center justify-between text-sm text-gray-400">
         <span>{{ year }}</span>
         <div class="rating-stars">
@@ -26,11 +28,14 @@
           genre
         }}</span>
       </div>
-    </div>
+    </NuxtLink>
   </div>
 </template>
 <script setup>
+import { NuxtLink } from "#components";
+
 defineProps({
+  id: String,
   poster: String,
   title: String,
   year: [String, Number],
