@@ -1,6 +1,6 @@
 <template>
   <div class="container mx-auto px-4 py-12">
-    <h3 class="text-2xl font-bold mb-8">Thể Loại Phổ Biến</h3>
+    <h3 class="text-2xl font-bold mb-8 text-white">Thể Loại Phổ Biến</h3>
     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
       <div
         class="genre-card bg-gradient-to-r from-red-500 to-pink-500 p-6 rounded-lg text-center cursor-pointer hover:scale-105 transition-transform"
